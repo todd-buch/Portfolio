@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import "./App.css";
 import Sidebar from "./Sidebar";
-import Hero from "./Hero";
 import Main_Projects from "./Main_Projects";
 import Footer from "./Footer";
 import Resume from "./pages/Resume/Resume";
@@ -102,7 +101,6 @@ function App() {
           path="/"
           element={
             <>
-              <Hero />
               <Main_Projects />
             </>
           }
