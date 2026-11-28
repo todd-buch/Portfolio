@@ -4,6 +4,7 @@ import Resume_Card_Template from "./Reuseable-Components/Resume_Card_Template";
 import Current from "../../Reuseable-Components/Current";
 import Tech_Dropdown from "../../Reuseable-Components/Tech_Dropdown";
 import Tech_Pill from "../../Reuseable-Components/Tech_Pill";
+import awsDeveloperAssociateBadge from "../../assets/aws-certified-developer-associate.png";
 
 import {
   SiPython,
@@ -24,6 +25,18 @@ import {
   SiReact,
   SiFlask,
 } from "@icons-pack/react-simple-icons";
+import {
+  AmazonApiGateway,
+  AmazonConnect,
+  AmazonDynamoDb,
+  AmazonLex,
+  AmazonSimpleNotificationService,
+  AmazonSimpleQueueService,
+  AmazonSimpleStorageService,
+  AwsCloudFormation,
+  AwsLambda,
+  AwsStepFunctions,
+} from "@aws-icons/react/architecture-service";
 import { DiPhotoshop } from "react-icons/di";
 import { SiGooglegemini } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
@@ -37,7 +50,7 @@ import {
   Palette,
   Download,
 } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { FaFileExcel, FaGithub, FaLinkedin } from "react-icons/fa6";
 import Action_Button from "../../Reuseable-Components/Action_Button";
 
 type Skill = {
@@ -70,24 +83,28 @@ const skillCategories: SkillCategory[] = [
     title: "Cloud Infrastructure",
     skills: [
       { name: "GCP (Cloud Run)", icon: <SiGooglecloud color="default" /> },
-      { name: "AWS Lambda" },
-      { name: "AWS S3 Bucket" },
-      { name: "CloudFormation" },
+      { name: "AWS Lambda", icon: <AwsLambda /> },
+      { name: "S3", icon: <AmazonSimpleStorageService /> },
+      { name: "API Gateway", icon: <AmazonApiGateway /> },
+      { name: "DynamoDB", icon: <AmazonDynamoDb /> },
+      { name: "SQS", icon: <AmazonSimpleQueueService /> },
+      { name: "SNS", icon: <AmazonSimpleNotificationService /> },
+      { name: "Step Functions", icon: <AwsStepFunctions /> },
+      { name: "CloudFormation", icon: <AwsCloudFormation /> },
       { name: "Docker", icon: <SiDocker color="default" /> },
     ],
   },
   {
     title: "AI & Voice",
     skills: [
-      { name: "Google Gemini", icon: <SiGooglegemini color="default" /> },
       { name: "Google Agent Developer Kit", icon: <Bot /> },
       {
         name: "GitHub Copilot",
         icon: <SiGithubcopilot color="default" />,
       },
       { name: "Prompt Engineering", icon: <Sparkles /> },
-      { name: "Amazon Connect" },
-      { name: "Amazon Lex" },
+      { name: "Amazon Connect", icon: <AmazonConnect /> },
+      { name: "Amazon Lex", icon: <AmazonLex /> },
     ],
   },
   {
@@ -113,6 +130,7 @@ const skillCategories: SkillCategory[] = [
     title: "Productivity & Platforms",
     skills: [
       { name: "Microsoft Word", icon: <FileText /> },
+      { name: "Microsoft Excel", icon: <FaFileExcel /> },
       { name: "Dropbox", icon: <SiDropbox color="default" /> },
       { name: "WordPress", icon: <SiWordpress color="default" /> },
       { name: "Email Triggers", icon: <Mail /> },
@@ -165,9 +183,9 @@ export default function Resume() {
             />
           </div>
           <p className="resume-subtitle">
-            Hey there 👋 I'm Todd Buch, a student studying Computer Science,
-            with an interest in software development, graphic design,
-            photography, and many other things.
+            Hey there! I'm a student studying Computer Science, with an
+            interest in software development, graphic design,and photography,
+            among many other things.
           </p>
         </div>
         <hr className="resume-divider-small" />
@@ -182,7 +200,7 @@ export default function Resume() {
             title="University of Connecticut"
             subtitle="Bachelor of Science — Computer Science"
             location="Storrs, Connecticut"
-            num_details={5}
+            num_details={6}
           >
             <p>
               <b>Dean's List Student</b>
@@ -195,6 +213,11 @@ export default function Resume() {
               <b>Relevant Courses:</b>
             </p>
             <ul>
+              <li>
+                <b>Cloud Computing:</b> Design and implementation of
+                applications that take full advantage of the cloud-delivery
+                model on AWS.
+              </li>
               <li>
                 <b>Data Structures and Object-Oriented Design:</b> Introduction
                 to fundamental data structures and algorithms.
@@ -415,8 +438,11 @@ export default function Resume() {
                         name="GCP (Cloud Run)"
                         icon={<SiGooglecloud color="default" />}
                       />{" "}
-                      <Tech_Pill name="AWS Lambda" />
-                      <Tech_Pill name="AWS S3 Bucket" />
+                      <Tech_Pill name="AWS Lambda" icon={<AwsLambda />} />
+                      <Tech_Pill
+                        name="S3"
+                        icon={<AmazonSimpleStorageService />}
+                      />
                     </div>
                     <p>
                       <b>Voice & AI:</b>
@@ -426,8 +452,11 @@ export default function Resume() {
                         name="Google Agent Developer Kit"
                         icon={<Bot />}
                       />
-                      <Tech_Pill name="Amazon Connect" />
-                      <Tech_Pill name="Amazon Lex" />
+                      <Tech_Pill
+                        name="Amazon Connect"
+                        icon={<AmazonConnect />}
+                      />
+                      <Tech_Pill name="Amazon Lex" icon={<AmazonLex />} />
                     </div>
                     <p>
                       <b>Development Workflow:</b>
@@ -528,6 +557,21 @@ export default function Resume() {
           </Resume_Card_Template>
           <hr className="resume-divider" />
           <h2>Skills</h2>
+          <article className="resume-certification">
+            <img
+              className="resume-certification-badge"
+              src={awsDeveloperAssociateBadge}
+              alt="AWS Certified Developer – Associate badge"
+            />
+            <div>
+              <h3 className="skill-category-title">
+                AWS Certified Developer – Associate
+              </h3>
+              <p className="resume-certification-date">
+                Earned <time dateTime="2026-11-27">November 27, 2026</time>
+              </p>
+            </div>
+          </article>
           <div className="skills-grid">
             {skillCategories.map((category) => (
               <div key={category.title} className="skill-category-card">

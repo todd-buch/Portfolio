@@ -2,14 +2,12 @@ import "./Main_Projects.css";
 import { Bot, Camera, ChartColumn, Cpu, Mail, Sparkles } from "lucide-react";
 import Info_Button from "./Reuseable-Components/Info_Button";
 import Action_Button from "./Reuseable-Components/Action_Button";
-import Magnetic_Timeline from "./Reuseable-Components/Magnetic_Timeline";
 import Tech_Dropdown from "./Reuseable-Components/Tech_Dropdown";
 import Tech_Pill from "./Reuseable-Components/Tech_Pill";
 import Project_Image_Gallery, {
   Gallery_Image,
 } from "./Reuseable-Components/Project_Image_Gallery";
 import Small_Card from "./Reuseable-Components/Small_Card";
-import Home_Highlights from "./Reuseable-Components/Home_Highlights";
 import Current from "./Reuseable-Components/Current";
 
 import fireprevention1 from "./assets/projects/fire-prevention/fireprevention1.png"
@@ -56,7 +54,6 @@ export default function Main_Projects() {
   return (
     <>
       <div className="projects">
-        <Magnetic_Timeline />
         <div id="bio" className="bio">
           <h1>Todd Buch</h1>
           <p className="projects-traits">
@@ -80,7 +77,6 @@ export default function Main_Projects() {
             I'm a software development student (senior @ UConn) with experience in photography and design. I build software and enjoy photography & videography as well.
           </p>
         </div>
-        <Home_Highlights />
         <div id="projects" className="main-regular-text-block">
           <h2 className="main-regular-text-block-title">Projects</h2>
           <div className="projects-section-block">
@@ -531,10 +527,6 @@ export default function Main_Projects() {
                   name="DaVinci Resolve"
                   icon={<SiDavinciresolve color="default" />}
                 />
-                <Tech_Pill
-                  name="Google Gemini"
-                  icon={<SiGooglegemini color="default" />}
-                />
               </div>
             </div>
           </Tech_Dropdown>
@@ -555,13 +547,7 @@ export default function Main_Projects() {
           </p>
         </div>
         <hr className="divider" />
-        <div id="contact" className="main-regular-text-block">
-          <h2 className="main-regular-text-block-title">
-            Got an Idea? Let's Talk.
-          </h2>
-          <p className="main-regular-text-block-body">
-            Have a project in mind, looking to get images of your cool car, or just want to chat? Let's Talk.
-          </p>
+        <div id="contact">
           <Action_Button
             text="Get in touch"
             icon={<Mail />}

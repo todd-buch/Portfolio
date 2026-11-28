@@ -115,6 +115,39 @@
   box-sizing: border-box;
 }
 
+.resume-certification {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  transition: border-color 0.25s ease;
+}
+
+.resume-certification:hover {
+  border-color: var(--text-primary);
+}
+
+.resume-certification-badge {
+  display: block;
+  width: 120px;
+  height: 120px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.resume-certification .skill-category-title {
+  margin-bottom: 0.5rem;
+}
+
+.resume-certification-date {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
 .skill-category-card {
   display: flex;
   flex-direction: column;
@@ -168,6 +201,20 @@
     font-size: 2rem;
     margin-top: 0.5rem;
     margin-bottom: 0.75rem;
+  }
+
+  .resume-certification {
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .resume-certification-badge {
+    width: 88px;
+    height: 88px;
+  }
+
+  .resume-certification .skill-category-title {
+    font-size: 1.1rem;
   }
 
   .resume-divider {

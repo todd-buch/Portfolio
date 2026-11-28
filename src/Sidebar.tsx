@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import "./Sidebar.css";
 import sideLogoWht from "/src/assets/LogoWHT.webp";
 import sideLogoBlk from "/src/assets/LogoBLK.webp";
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa6";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { Menu, X } from "lucide-react";
 
 interface SidebarProps {
@@ -151,21 +151,17 @@ export default function Sidebar({ isScrolled }: SidebarProps) {
   // Solid bar (bg + shadow) only after scroll, or while the mobile menu is open.
   const showSolidBar = isScrolled || menuOpen;
 
-  // White logo only when floating over the dark home hero.
-  // Everywhere else: opposite of --bg-primary so the mark stays readable
-  // (light primary → black logo, dark primary → white logo).
-  const overHero = isHome && !isScrolled && !menuOpen;
+  // Use the logo opposite to --bg-primary so it stays readable.
   const themeLogo = isPrimaryBgLight ? sideLogoBlk : sideLogoWht;
-  const logoSrc = overHero ? sideLogoWht : themeLogo;
 
   return (
     <header
-      className={`top-sidebar ${showSolidBar ? "scrolled" : ""} ${overHero ? "over-hero" : ""} ${menuOpen ? "menu-open" : ""} ${isPhotography ? "no-shadow" : ""}`}
+      className={`top-sidebar ${showSolidBar ? "scrolled" : ""} ${menuOpen ? "menu-open" : ""} ${isPhotography ? "no-shadow" : ""}`}
     >
       <aside className="sidebar">
         <div className="sidebar-logo">
           <Link to="/" onClick={closeMenu} aria-label="Home">
-            <img src={logoSrc} alt="Todd Buch" className="logo-img" />
+            <img src={themeLogo} alt="Todd Buch" className="logo-img" />
           </Link>
         </div>
 
@@ -215,16 +211,6 @@ export default function Sidebar({ isScrolled }: SidebarProps) {
               onClick={closeMenu}
             >
               <FaGithub size={22} />
-            </a>
-            <a
-              href="https://www.instagram.com/toddbmedia/"
-              target="_blank"
-              rel="noreferrer"
-              className="nav-item nav-social"
-              aria-label="Instagram"
-              onClick={closeMenu}
-            >
-              <FaInstagram size={22} />
             </a>
           </div>
         </nav>

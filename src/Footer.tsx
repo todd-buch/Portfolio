@@ -1,5 +1,5 @@
 import "./Footer.css";
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa6";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { Mail } from "lucide-react";
 import ThemeToggle from "./Reuseable-Components/ThemeToggle";
 
@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-content">
         <p className="footer-copyright">
-          © {year} Todd Buch. All rights reserved.
+          © {year} Todd Buch.
         </p>
         <div className="footer-right">
           <ThemeToggle />
@@ -32,14 +32,6 @@ export default function Footer() {
               <FaGithub size={18} />
             </a>
 
-            <a
-              href="https://www.instagram.com/toddbmedia/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-            >
-              <FaInstagram size={18} />
-            </a>
             <a href="mailto:hello@toddbuch.com" aria-label="Mail">
               <Mail size={18} />
             </a>
