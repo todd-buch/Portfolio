@@ -12,7 +12,7 @@ Showcase photography, software projects, and professional experience in one plac
 - **Icons:** Lucide, react-icons, Simple Icons
 - **Hosting:** GitHub Pages + custom domain `toddbuch.com`
 - **Deploy:** GitHub Actions on push to `main` (see `.github/workflows/deploy.yml`)
-- **Socials:** GitHub, LinkedIn, Instagram; contact `hello@toddbuch.com`
+- **Socials:** GitHub, LinkedIn; contact `hello@toddbuch.com`
 
 ## Branch structure
 
